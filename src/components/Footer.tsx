@@ -1,0 +1,97 @@
+import type { LegalDocId } from './LegalModal';
+
+interface FooterProps {
+  onOpenLegal: (doc: LegalDocId) => void;
+}
+
+export function Footer({ onOpenLegal }: FooterProps) {
+  return (
+    <>
+      {/* Rechtliches Section */}
+      <section id="rechtliches" className="border-b border-white/[0.08] py-16 md:py-20">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-wider text-[#a78bfa] uppercase">
+              Transparenz &amp; Pflichtangaben
+            </p>
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-[#f4f3fb] sm:text-3xl">
+              Rechtliches
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#a9a7be]">
+              Alle gesetzlichen Informationen, unsere Datenschutzerklärung sowie die
+              Nutzungsbedingungen für StarYak Chat.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('impressum')}
+              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            >
+              Impressum
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('datenschutz')}
+              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            >
+              Datenschutz
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('agb')}
+              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            >
+              AGB
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Quiet Footer */}
+      <footer className="bg-[#06060a] py-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div>
+            <p className="text-sm font-semibold text-[#f4f3fb]">
+              © 2026 StarYak Studios Entwicklungen
+            </p>
+            <p className="mt-1 text-xs text-[#8b89a3]">
+              Apps, Software &amp; Mehr · Hosting: Vercel
+            </p>
+          </div>
+
+          <nav aria-label="Footer-Navigation" className="flex flex-wrap items-center gap-6 text-sm">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('impressum')}
+              className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
+            >
+              Impressum
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('datenschutz')}
+              className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
+            >
+              Datenschutz
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('agb')}
+              className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
+            >
+              AGB
+            </button>
+            <a
+              href="#kundenservice"
+              className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
+            >
+              Kontakt
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </>
+  );
+}
