@@ -140,7 +140,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               <p className="mt-1 text-xs text-[#8b89a3]">Stand: Dezember 2026</p>
             )}
             {activeDoc === 'agb' && (
-              <p className="mt-1 text-xs text-[#8b89a3]">Stand: November 2026</p>
+              <p className="mt-1 text-xs text-[#8b89a3]">Stand: Dezember 2026</p>
             )}
           </div>
 
@@ -251,6 +251,12 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                     Abs. 1 lit. b DSGVO.
                   </li>
                   <li>
+                    Altersbereich (unter 13, 13–15, ab 16) bei der Registrierung, kein genaues Geburtsdatum.
+                  </li>
+                  <li>
+                    Bei Nutzern von 13 bis 15 Jahren: E-Mail-Adresse eines Elternteils zur Einholung der Zustimmung (wird nach der Entscheidung gelöscht).
+                  </li>
+                  <li>
                     <strong className="text-white">Chat-Inhalte:</strong> Speicherung zur
                     Übermittlung und für den Chatverlauf. Rechtsgrundlage: Art. 6 Abs. 1 lit. b
                     DSGVO.
@@ -319,8 +325,11 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                     </strong>{' '}
                     Speicherung von Nutzerkonten, Anmeldedaten und Chat-Inhalten sowie die Anmeldung
                     in der App. Systemnachrichten wie die E-Mail zum Zurücksetzen des Passworts
-                    versenden wir über diesen Dienst mit dem Absender no-reply@staryak.chat.
-                    Übermittlung in die USA auf Basis des EU-US Data Privacy Frameworks bzw.
+                    versenden wir über diesen Dienst mit dem Absender no-reply@staryak.chat. Die
+                    Datenbank wird in der Google-Cloud-Region London (Vereinigtes Königreich)
+                    betrieben. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss
+                    der Europäischen Kommission (Art. 45 DSGVO). Zugriffe durch Google LLC aus den
+                    USA erfolgen auf Basis des EU-US Data Privacy Frameworks bzw. der
                     EU-Standardvertragsklauseln. Weitere Informationen:{' '}
                     <a
                       href="https://firebase.google.com/support/privacy"
@@ -374,6 +383,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                     Erstellung der App-Datei. Solange keine zusätzlichen Median-Dienste (zum
                     Beispiel Push-Benachrichtigungen oder Analyse-Funktionen) aktiviert sind, werden
                     dabei keine Nutzerdaten an Median übermittelt. Weitere Informationen: median.co.
+                    Die Android-App und die Windows-App von StarYak Chat nutzen dieselben Dienste und Daten wie die Web-App (Firebase, Vercel). Es werden keine zusätzlichen Tracking- oder Analyse-Dienste eingebunden.
                   </li>
                   <li>
                     <strong className="text-white">
@@ -557,7 +567,22 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">9. Änderungen</h3>
+                <h3 className="text-base font-semibold text-white">9. Kinder und Jugendliche</h3>
+                <p className="mt-1.5">
+                  StarYak Chat ist ab 13 Jahren nutzbar. Nutzer unter 16 Jahren benötigen die
+                  Zustimmung eines Erziehungsberechtigten (Art. 8 DSGVO). Dafür fragen wir bei der
+                  Registrierung den Altersbereich (unter 13, 13–15, ab 16) ab, aber kein genaues
+                  Geburtsdatum. Bei 13- bis 15-Jährigen verarbeiten wir zusätzlich die E-Mail-Adresse
+                  eines Elternteils, um die Zustimmung per Bestätigungslink einzuholen. Diese
+                  Adresse wird nach der Entscheidung gelöscht. Wird die Zustimmung abgelehnt oder
+                  nicht innerhalb von 7 Tagen erteilt, löschen wir das Konto und alle zugehörigen
+                  Daten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und lit. a, Art. 8 DSGVO. Der
+                  Gaming-Modus ist erst ab 16 Jahren verfügbar.
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-base font-semibold text-white">10. Änderungen</h3>
                 <p className="mt-1.5">
                   Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich die App, die
                   Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte
@@ -585,15 +610,20 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   bereitgestellt. Eine Verfügbarkeit von 100 % wird nicht zugesichert. Der 24/7
                   Kundenservice am Telefon wird von einem KI-Assistenten betreut: Seine Auskünfte
                   können unrichtig oder unvollständig sein und sind keine verbindlichen Zusagen.
+                  Optional steht ab 16 Jahren ein Gaming-Modus mit Servern, Kanälen und Sprachräumen
+                  zur Verfügung, der jederzeit abgeschaltet werden kann.
                 </p>
               </section>
 
               <section>
                 <h3 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h3>
                 <p className="mt-1.5">
-                  Für die Nutzung ist ein Konto mit Name und E-Mail-Adresse nötig. Die Angaben
-                  müssen zutreffend sein. Zugangsdaten sind geheim zu halten. Jede Person darf nur
-                  ein eigenes Konto nutzen.
+                  Die Nutzung ist ab 13 Jahren erlaubt. Nutzer unter 16 Jahren benötigen die
+                  Zustimmung eines Erziehungsberechtigten, die wir per E-Mail einholen. Der
+                  Gaming-Modus ist erst ab 16 Jahren verfügbar. Bei falschen Altersangaben oder
+                  fehlender Zustimmung können wir das Konto sperren oder löschen. Für die Nutzung ist
+                  ein Konto mit Name und E-Mail-Adresse nötig. Die Angaben müssen zutreffend sein.
+                  Zugangsdaten sind geheim zu halten. Jede Person darf nur ein eigenes Konto nutzen.
                 </p>
               </section>
 

@@ -38,7 +38,7 @@ export function AboutSection() {
                 </div>
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Standort</dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Digital &amp; Cloud</dd>
+                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Nürnberg, DE</dd>
                 </div>
               </dl>
             </div>

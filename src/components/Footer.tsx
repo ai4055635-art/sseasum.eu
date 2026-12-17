@@ -61,7 +61,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </p>
           </div>
 
-          <nav aria-label="Footer-Navigation" className="flex flex-wrap items-center gap-6 text-sm">
+          <nav aria-label="Footer-Navigation" className="flex flex-wrap items-center gap-3 text-sm">
             <button
               type="button"
               onClick={() => onOpenLegal('impressum')}
@@ -69,6 +69,9 @@ export function Footer({ onOpenLegal }: FooterProps) {
             >
               Impressum
             </button>
+            <span aria-hidden="true" className="text-[#6f6d87]">
+              ·
+            </span>
             <button
               type="button"
               onClick={() => onOpenLegal('datenschutz')}
@@ -76,6 +79,9 @@ export function Footer({ onOpenLegal }: FooterProps) {
             >
               Datenschutz
             </button>
+            <span aria-hidden="true" className="text-[#6f6d87]">
+              ·
+            </span>
             <button
               type="button"
               onClick={() => onOpenLegal('agb')}
@@ -83,6 +89,9 @@ export function Footer({ onOpenLegal }: FooterProps) {
             >
               AGB
             </button>
+            <span aria-hidden="true" className="ml-1 text-[#6f6d87]">
+              |
+            </span>
             <a
               href="#kundenservice"
               className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"

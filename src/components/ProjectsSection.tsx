@@ -92,7 +92,7 @@ export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
                 </p>
 
                 <p className="mt-4 text-xs font-medium text-[#8b89a3]">
-                  Echtzeit · Im Browser · Kostenlos · Ohne Werbung
+                  Echtzeit · Im Browser · Android-App · Windows-App · Kostenlos · Ohne Werbung
                 </p>
               </div>
 
@@ -137,19 +137,27 @@ export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
                   </li>
                 </ul>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <a
-                    href="https://staryak.chat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#7c5cff] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#6c4dff]"
-                  >
-                    <span>Jetzt im Browser starten</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  <span className="text-xs text-[#8b89a3]">
-                    Auch als Android-App verfügbar
-                  </span>
+                <div className="mt-7 space-y-3">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href="https://staryak.chat"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#7c5cff] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#6c4dff]"
+                    >
+                      <span>Jetzt im Browser starten</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <span className="text-xs text-[#a9a7be]">
+                      Auch als Android-App und als Windows-App verfügbar
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-[#8b89a3]">
+                    Ab 13 Jahren, unter 16 mit Zustimmung der Eltern
+                  </p>
+                  <p className="max-w-2xl text-xs leading-relaxed text-[#8b89a3]">
+                    Falls Windows warnt: Weitere Informationen → Trotzdem ausführen. Auf Android muss die Installation aus unbekannten Quellen erlaubt werden.
+                  </p>
                 </div>
               </div>
             </article>
