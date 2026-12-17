@@ -32,16 +32,5 @@
   <body class="bg-[#08080c] text-[#f4f3fb] antialiased selection:bg-[#7c5cff]/30 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      function initFreshdesk() {
-        window.fdWidget.init({
-          token: "01M9JC2SMV3GQVFBCYFKD497MQ",
-          host: "https://sseasum.freshdesk.com",
-          widgetId: "01M9JC2WTW7C48RVQPK4VSD2BZ"
-        });
-      }
-
-      function initialize(i,t){var e;i.getElementById(t)?initFreshdesk():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://sseasum.freshdesk.com/webchat/js/widget.js",e.onload=initFreshdesk,i.head.appendChild(e))}function initiateCall(){initialize(document,"Freshdesk-js-sdk")}if(document.readyState==="complete"){initiateCall()}else if(window.addEventListener){window.addEventListener("load",initiateCall,!1)}else{window.attachEvent("load",initiateCall,!1)}
-    </script>
   </body>
 </html>
