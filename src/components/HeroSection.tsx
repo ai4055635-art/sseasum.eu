@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Lock, Send, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, Lock, Send, ShieldCheck, Zap } from 'lucide-react';
 import { StarYakLogo } from './StarYakLogo';
 
 interface PreviewMessage {
@@ -32,7 +32,7 @@ const INITIAL_CHANNELS: Record<ChannelKey, PreviewMessage[]> = {
       id: 'a3',
       sender: 'in',
       author: 'Beispiel',
-      text: 'Ja – Echtzeit-Übertragung über Firebase & Vercel, ohne Werbung.',
+      text: 'Ja – Echtzeit-Übertragung über Freebuff & Supabase, ohne Werbung.',
       time: '18:41',
     },
   ],
@@ -66,7 +66,11 @@ const QUICK_PROMPTS = [
   'Wo läuft der Chat?',
 ];
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onNavigate: (href: string) => void;
+}
+
+export function HeroSection({ onNavigate }: HeroSectionProps) {
   const [channel, setChannel] = useState<ChannelKey>('allgemein');
   const [messagesByChannel, setMessagesByChannel] = useState(INITIAL_CHANNELS);
   const [draft, setDraft] = useState('');
@@ -155,7 +159,22 @@ export function HeroSection() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
+                href="/downloads"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/downloads');
+                }}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-[#f4f3fb] transition-colors duration-150 hover:bg-white/[0.07]"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Downloads</span>
+              </a>
+              <a
                 href="#projekte"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/#projekte');
+                }}
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-[#f4f3fb] transition-colors duration-150 hover:bg-white/[0.07]"
               >
                 <span>Projekte entdecken</span>

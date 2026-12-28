@@ -2,9 +2,10 @@ import type { LegalDocId } from './LegalModal';
 
 interface FooterProps {
   onOpenLegal: (doc: LegalDocId) => void;
+  onNavigate: (href: string) => void;
 }
 
-export function Footer({ onOpenLegal }: FooterProps) {
+export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
   return (
     <>
       {/* Rechtliches Section */}
@@ -57,7 +58,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
               © 2026 StarYak Studios Entwicklungen
             </p>
             <p className="mt-1 text-xs text-[#8b89a3]">
-              Apps, Software &amp; Mehr · Hosting: Vercel
+              Apps, Software &amp; Mehr · Hosting: Freebuff
             </p>
           </div>
 
@@ -93,7 +94,24 @@ export function Footer({ onOpenLegal }: FooterProps) {
               |
             </span>
             <a
-              href="#kundenservice"
+              href="/downloads"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/downloads');
+              }}
+              className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
+            >
+              Downloads
+            </a>
+            <span aria-hidden="true" className="text-[#6f6d87]">
+              ·
+            </span>
+            <a
+              href="/#kundenservice"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/#kundenservice');
+              }}
               className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
             >
               Kontakt

@@ -30,11 +30,11 @@ export function AboutSection() {
               <dl className="mt-7 grid grid-cols-3 gap-4 border-y border-white/[0.08] py-5">
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Hosting</dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Vercel</dd>
+                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Freebuff</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Echtzeit &amp; Auth</dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Firebase</dd>
+                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Supabase</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Standort</dt>
@@ -114,7 +114,7 @@ export function AboutSection() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="font-mono text-xs text-[#c4b5fd]">
-                  Vercel · Firebase · Datenschutz zuerst
+                  Freebuff · Supabase · Datenschutz zuerst
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#f4f3fb]">
                   Entwickelt für Geschwindigkeit, Klarheit und echte Alltagstauglichkeit.

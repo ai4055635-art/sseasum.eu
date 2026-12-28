@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Code2, MessageSquare, Smartphone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Code2, Download, MessageSquare, Smartphone } from 'lucide-react';
 
 type ProjectStatus = 'all' | 'live' | 'plan' | 'idea';
 
 interface ProjectsSectionProps {
   onRequestTopic: (topic: string) => void;
+  onNavigate: (href: string) => void;
 }
 
 const FILTERS: { id: ProjectStatus; label: string }[] = [
@@ -14,7 +15,7 @@ const FILTERS: { id: ProjectStatus; label: string }[] = [
   { id: 'idea', label: 'Konzeptphase' },
 ];
 
-export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
+export function ProjectsSection({ onRequestTopic, onNavigate }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<ProjectStatus>('all');
 
   const showChat = filter === 'all' || filter === 'live';
@@ -87,12 +88,12 @@ export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
                   StarYak Chat
                 </h3>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#a9a7be]">
-                  Kostenlose, sichere Echtzeit-Chat-Web-App direkt im Browser. Gehostet über Vercel
-                  und gestützt auf Firebase – komplett ohne Werbung, Tracking oder Analyse-Tools.
+                  Kostenlose, sichere Echtzeit-Chat-Web-App direkt im Browser. Gehostet über Freebuff
+                  und gestützt auf Supabase – komplett ohne Werbung, Tracking oder Analyse-Tools.
                 </p>
 
                 <p className="mt-4 text-xs font-medium text-[#8b89a3]">
-                  Echtzeit · Im Browser · Android-App · Windows-App · Kostenlos · Ohne Werbung
+                  Echtzeit · Im Browser · Android · Windows · Linux (bald) · iOS (bald) · Kostenlos · Ohne Werbung
                 </p>
               </div>
 
@@ -138,7 +139,7 @@ export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
                 </ul>
 
                 <div className="mt-7 space-y-3">
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <a
                       href="https://staryak.chat"
                       target="_blank"
@@ -148,13 +149,18 @@ export function ProjectsSection({ onRequestTopic }: ProjectsSectionProps) {
                       <span>Jetzt im Browser starten</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                    <span className="text-xs text-[#a9a7be]">
-                      Auch als Android-App und als Windows-App verfügbar
-                    </span>
+                    <a
+                      href="/downloads"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('/downloads');
+                      }}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-[#f4f3fb] transition-colors duration-150 hover:bg-white/[0.08]"
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <span>Downloads (Android, Windows, Linux &amp; iOS bald)</span>
+                    </a>
                   </div>
-                  <p className="text-xs font-medium text-[#8b89a3]">
-                    Ab 13 Jahren, unter 16 mit Zustimmung der Eltern
-                  </p>
                   <p className="max-w-2xl text-xs leading-relaxed text-[#8b89a3]">
                     Falls Windows warnt: Weitere Informationen → Trotzdem ausführen. Auf Android muss die Installation aus unbekannten Quellen erlaubt werden.
                   </p>
