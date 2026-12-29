@@ -66,10 +66,10 @@ const DOWNLOAD_ITEMS: DownloadItem[] = [
     status: 'available',
     statusLabel: 'Verfügbar',
     description:
-      'StarYak Chat als iOS-Profil für iPhone und iPad – direkt über staryak.chat/iosdown installierbar.',
+      'StarYak Chat als iOS-Profil für iPhone und iPad – direkt über www.staryak.chat/iosdown installierbar.',
     note: 'In Safari öffnen, Profil laden und in den iOS-Einstellungen unter „Profil geladen“ installieren.',
     ctaLabel: 'iOS-Profil laden',
-    href: 'https://staryak.chat/iosdown',
+    href: 'https://www.staryak.chat/iosdown',
   },
 ];
 
