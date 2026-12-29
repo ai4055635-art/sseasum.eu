@@ -18,21 +18,21 @@ const INITIAL_CHANNELS: Record<ChannelKey, PreviewMessage[]> = {
       id: 'a1',
       sender: 'in',
       author: 'Beispiel',
-      text: 'Willkommen bei StarYak Chat. Direkt im Browser, ohne Installation.',
+      text: 'Der Wiederherstellungsschlüssel ist nur zum Zurücksetzen des Passworts da.',
       time: '18:40',
     },
     {
       id: 'a2',
       sender: 'out',
       author: 'Du',
-      text: 'Läuft das wirklich auf Handy und PC ohne Werbung?',
+      text: 'Wie funktioniert das Zurücksetzen mit dem Schlüssel?',
       time: '18:41',
     },
     {
       id: 'a3',
       sender: 'in',
       author: 'Beispiel',
-      text: 'Ja – Echtzeit-Übertragung über Freebuff & Supabase, ohne Werbung.',
+      text: 'Benutzernamen eingeben, dann Wiederherstellungsschlüssel eingeben. Danach kannst du das Passwort zurücksetzen.',
       time: '18:41',
     },
   ],
@@ -62,8 +62,8 @@ const INITIAL_CHANNELS: Record<ChannelKey, PreviewMessage[]> = {
 };
 
 const QUICK_PROMPTS = [
-  'Wie starte ich ein Konto?',
-  'Wo läuft der Chat?',
+  'Wie setze ich mein Passwort zurück?',
+  'Wofür ist der Wiederherstellungsschlüssel?',
 ];
 
 interface HeroSectionProps {
@@ -94,9 +94,11 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       time: timeStr,
     };
 
-    const replyText = trimmed.toLowerCase().includes('konto')
-      ? 'Einfach auf staryak.chat mit Name und E-Mail-Adresse registrieren.'
-      : 'Der Chat läuft direkt im Browser auf staryak.chat.';
+    const lower = trimmed.toLowerCase();
+    const replyText =
+      lower.includes('schlüssel') || lower.includes('passwort') || lower.includes('zurücksetzen') || lower.includes('benutzername')
+        ? 'Der Wiederherstellungsschlüssel ist nur zum Zurücksetzen des Passworts da: Benutzernamen eingeben, dann Wiederherstellungsschlüssel eingeben. Dann kannst du das Passwort zurücksetzen.'
+        : 'Der Chat läuft direkt im Browser auf staryak.chat mit Freebuff & Supabase.';
 
     const replyMsg: PreviewMessage = {
       id: `r-${Date.now() + 1}`,
