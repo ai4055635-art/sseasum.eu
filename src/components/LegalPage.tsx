@@ -1,166 +1,87 @@
-import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export type LegalDocId = 'impressum' | 'datenschutz' | 'agb';
 
-interface LegalModalProps {
-  activeDoc: LegalDocId | null;
-  onSelectDoc: (doc: LegalDocId) => void;
-  onClose: () => void;
+interface LegalPageProps {
+  activeDoc: LegalDocId;
+  onNavigate: (href: string) => void;
 }
 
-const DOC_TABS: { id: LegalDocId; label: string }[] = [
-  { id: 'impressum', label: 'Impressum' },
-  { id: 'datenschutz', label: 'Datenschutz' },
-  { id: 'agb', label: 'AGB' },
+const DOC_TABS: { id: LegalDocId; href: string; label: string }[] = [
+  { id: 'impressum', href: '/impressum', label: 'Impressum' },
+  { id: 'datenschutz', href: '/datenschutz', label: 'Datenschutz' },
+  { id: 'agb', href: '/agb', label: 'AGB' },
 ];
 
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
-
-  useEffect(() => {
-    const isOpen = activeDoc !== null;
-
-    if (isOpen && !wasOpenRef.current) {
-      wasOpenRef.current = true;
-      previousFocusRef.current =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      closeButtonRef.current?.focus();
-    } else if (!isOpen && wasOpenRef.current) {
-      wasOpenRef.current = false;
-      const triggerEl = previousFocusRef.current;
-      previousFocusRef.current = null;
-      if (triggerEl && triggerEl.isConnected) {
-        triggerEl.focus();
-      }
-    }
-  }, [activeDoc]);
-
-  useEffect(() => {
-    if (!activeDoc) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (e.key === 'Tab' && dialogRef.current) {
-        const focusable = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-        ).filter((el) => el.getClientRects().length > 0);
-
-        if (focusable.length === 0) {
-          e.preventDefault();
-          return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        const active = document.activeElement;
-
-        if (e.shiftKey) {
-          if (active === first || !dialogRef.current.contains(active)) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (active === last || !dialogRef.current.contains(active)) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeDoc, onClose]);
-
-  if (!activeDoc) return null;
-
+export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="legal-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <section className="relative border-b border-white/[0.08] py-14 md:py-20">
+      <div className="studio-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        ref={dialogRef}
-        className="flex max-h-[88vh] w-full max-w-[780px] flex-col overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0d0d17] text-[#f4f3fb] shadow-2xl"
-      >
-        {/* Modal Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-5">
-          <div>
-            <div
-              role="tablist"
-              aria-label="Rechtliche Dokumente wechseln"
-              className="mb-3 inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#08080c] p-1"
-            >
-              {DOC_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeDoc === tab.id}
-                  onClick={() => onSelectDoc(tab.id)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    activeDoc === tab.id
-                      ? 'bg-[#7c5cff] text-white'
-                      : 'text-[#a9a7be] hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <h2 id="legal-modal-title" className="text-xl font-bold tracking-tight text-white">
-              {activeDoc === 'impressum' && 'Impressum – Angaben gemäß § 5 DDG'}
-              {activeDoc === 'datenschutz' && 'Datenschutzerklärung'}
-              {activeDoc === 'agb' && 'Allgemeine Geschäftsbedingungen (AGB)'}
-            </h2>
-            {activeDoc === 'datenschutz' && (
-              <p className="mt-1 text-xs text-[#8b89a3]">Stand: Dezember 2026</p>
-            )}
-            {activeDoc === 'agb' && (
-              <p className="mt-1 text-xs text-[#8b89a3]">Stand: Dezember 2026</p>
-            )}
-          </div>
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(124,92,255,0.16),transparent)]"
+        aria-hidden="true"
+      />
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Schließen"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#a9a7be] transition-colors hover:bg-white/[0.08] hover:text-white"
+      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-4 py-1.5 text-sm font-medium text-[#d8d6eb] transition-colors hover:bg-white/[0.08] hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Zurück zur Startseite</span>
+        </a>
+
+        <div className="mt-8 max-w-3xl">
+          <p className="text-xs font-semibold tracking-wider text-[#a78bfa] uppercase">
+            StarYak Studios · Rechtliches
+          </p>
+
+          <nav
+            aria-label="Rechtliche Dokumente wechseln"
+            className="mt-4 inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#08080c] p-1"
           >
-            <X className="h-5 w-5" />
-          </button>
+            {DOC_TABS.map((tab) => (
+              <a
+                key={tab.id}
+                href={tab.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(tab.href);
+                }}
+                aria-current={activeDoc === tab.id ? 'page' : undefined}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  activeDoc === tab.id
+                    ? 'bg-[#7c5cff] text-white'
+                    : 'text-[#a9a7be] hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </a>
+            ))}
+          </nav>
+
+          <h1 className="mt-5 text-balance text-3xl font-extrabold tracking-tight text-[#f4f3fb] sm:text-5xl">
+            {activeDoc === 'impressum' && 'Impressum – Angaben gemäß § 5 DDG'}
+            {activeDoc === 'datenschutz' && 'Datenschutzerklärung'}
+            {activeDoc === 'agb' && 'Allgemeine Geschäftsbedingungen (AGB)'}
+          </h1>
+          {activeDoc === 'datenschutz' && (
+            <p className="mt-3 text-sm text-[#8b89a3]">Stand: Dezember 2026</p>
+          )}
+          {activeDoc === 'agb' && (
+            <p className="mt-3 text-sm text-[#8b89a3]">Stand: Dezember 2026</p>
+          )}
         </div>
 
-        {/* Scrollable Legal Body */}
-        <div className="overflow-y-auto px-6 py-5 text-sm leading-relaxed text-[#cfcde4]">
+        <article className="mt-10 max-w-4xl rounded-2xl border border-white/[0.1] bg-[#101018] p-6 text-sm leading-relaxed text-[#cfcde4] sm:p-8">
           {activeDoc === 'impressum' && (
             <div className="space-y-5">
               <section>
-                <h3 className="text-base font-semibold text-white">Anbieter</h3>
+                <h2 className="text-base font-semibold text-white">Anbieter</h2>
                 <p className="mt-1.5">
                   StarYak Studios Entwicklungen – Apps, Software &amp; Mehr
                   <br />
@@ -175,7 +96,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">Kontakt</h3>
+                <h2 className="text-base font-semibold text-white">Kontakt</h2>
                 <p className="mt-1.5">
                   E-Mail:{' '}
                   <a
@@ -196,7 +117,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">Haftung für Inhalte</h3>
+                <h2 className="text-base font-semibold text-white">Haftung für Inhalte</h2>
                 <p className="mt-1.5">
                   Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den
                   allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet,
@@ -208,7 +129,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">Verbraucherstreitbeilegung</h3>
+                <h2 className="text-base font-semibold text-white">Verbraucherstreitbeilegung</h2>
                 <p className="mt-1.5">
                   Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
                   Verbraucherschlichtungsstelle teilzunehmen.
@@ -216,7 +137,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">Haftung für Links</h3>
+                <h2 className="text-base font-semibold text-white">Haftung für Links</h2>
                 <p className="mt-1.5">
                   Für die Inhalte externer Links ist ausschließlich der jeweilige Anbieter oder
                   Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine rechtswidrigen
@@ -229,7 +150,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
           {activeDoc === 'datenschutz' && (
             <div className="space-y-6">
               <section>
-                <h3 className="text-base font-semibold text-white">1. Verantwortlicher</h3>
+                <h2 className="text-base font-semibold text-white">1. Verantwortlicher</h2>
                 <p className="mt-1.5">
                   Alessio Leone – StarYak Studios Entwicklungen, Watzmannstr. 20, 90471 Nürnberg,
                   E-Mail:{' '}
@@ -243,7 +164,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">2. Verarbeitete Daten</h3>
+                <h2 className="text-base font-semibold text-white">2. Verarbeitete Daten</h2>
                 <ul className="mt-2 list-disc space-y-2 pl-5">
                   <li>
                     <strong className="text-white">Anmeldedaten:</strong> Anzeigename,
@@ -271,9 +192,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">
+                <h2 className="text-base font-semibold text-white">
                   3. Hosting &amp; Auftragsverarbeiter
-                </h3>
+                </h2>
                 <ul className="mt-2 list-disc space-y-2.5 pl-5">
                   <li>
                     <strong className="text-white">
@@ -339,31 +260,18 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   </li>
                   <li>
                     <strong className="text-white">
-                      Lark Technologies Pte. Ltd. (Singapur) – E-Mail-Hosting:
+                      Hostinger International Ltd. (Zypern) – E-Mail-Hosting (Hostinger Mail):
                     </strong>{' '}
-                    Unser Postfach support@sseasum.eu wird bei Lark Mail betrieben. Wenn du uns
+                    Unser Postfach support@sseasum.eu wird bei Hostinger Mail betrieben. Wenn du uns
                     schreibst, werden deine Nachricht, deine E-Mail-Adresse und die zugehörigen
-                    Metadaten dort verarbeitet und gespeichert. Singapur ist ein Drittland ohne
-                    Angemessenheitsbeschluss der EU; die Übermittlung erfolgt auf Grundlage der
-                    EU-Standardvertragsklauseln (Art. 46 DSGVO).
-                  </li>
-                  <li>
-                    <strong className="text-white">
-                      Freshworks Inc. (USA) – Ticketsystem Freshdesk:
-                    </strong>{' '}
-                    Support-Anfragen, die per E-Mail eingehen, bearbeiten wir in Freshdesk. Dabei
-                    werden deine E-Mail-Adresse, gegebenenfalls dein Name, der Inhalt deiner Anfrage
-                    und der Bearbeitungsverlauf verarbeitet. Die Verarbeitung erfolgt nach
-                    Möglichkeit auf Servern in der EU; soweit Daten in die USA übermittelt werden,
-                    geschieht dies auf Basis des EU-US Data Privacy Frameworks bzw.
-                    EU-Standardvertragsklauseln. Weitere Informationen:{' '}
+                    Metadaten dort verarbeitet und gespeichert. Weitere Informationen:{' '}
                     <a
-                      href="https://www.freshworks.com/privacy/"
+                      href="https://www.hostinger.com/legal/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#c4b5fd] underline underline-offset-2"
                     >
-                      freshworks.com/privacy
+                      hostinger.com/legal/privacy-policy
                     </a>
                     .
                   </li>
@@ -393,7 +301,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">4. Cookies</h3>
+                <h2 className="text-base font-semibold text-white">4. Cookies</h2>
                 <p className="mt-1.5">
                   Wir verwenden nur technisch notwendige Cookies (Login-Sitzung und
                   Sicherheitsfunktionen). Es gibt keine Werbung, kein Tracking und keine
@@ -402,18 +310,18 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">5. Speicherdauer</h3>
+                <h2 className="text-base font-semibold text-white">5. Speicherdauer</h2>
                 <p className="mt-1.5">
                   Konto-Daten werden bis zur Kontolöschung gespeichert. Chat-Nachrichten bleiben bis
                   zur Selbstlöschung erhalten. Logfiles werden nach wenigen Tagen gelöscht.
-                  Support-Anfragen (E-Mails und Tickets) speichern wir so lange, wie es zur
+                  Support-Anfragen (E-Mails) speichern wir so lange, wie es zur
                   Bearbeitung erforderlich ist, und löschen sie danach, soweit keine gesetzlichen
                   Aufbewahrungspflichten entgegenstehen.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">6. Deine Rechte</h3>
+                <h2 className="text-base font-semibold text-white">6. Deine Rechte</h2>
                 <p className="mt-1.5">
                   Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art.
                   17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und
@@ -438,7 +346,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">7. Keine Profilerstellung</h3>
+                <h2 className="text-base font-semibold text-white">7. Keine Profilerstellung</h2>
                 <p className="mt-1.5">
                   Es findet keine automatisierte Entscheidungsfindung und keine Profilerstellung
                   statt.
@@ -446,9 +354,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">
+                <h2 className="text-base font-semibold text-white">
                   8. Einsatz von anny AI (KI-Telefonassistent)
-                </h3>
+                </h2>
                 <p className="mt-1.5">
                   Für unseren 24/7 Kundenservice am Telefon nutzen wir das Produkt anny AI, einen
                   Dienst der anny GmbH, Cäcilienstraße 30, 50667 Köln („anny“). anny AI nimmt
@@ -457,9 +365,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   Anrufs weist eine Ansage darauf hin, dass du mit einem KI-System sprichst.
                 </p>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">
+                <h3 className="mt-4 text-sm font-semibold text-white">
                   Welche Daten werden verarbeitet?
-                </h4>
+                </h3>
                 <ul className="mt-1.5 list-disc space-y-1.5 pl-5">
                   <li>Deine Telefonnummer sowie Datum, Uhrzeit und Dauer des Anrufs</li>
                   <li>
@@ -474,7 +382,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   </li>
                 </ul>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">Zweck und Rechtsgrundlage</h4>
+                <h3 className="mt-4 text-sm font-semibold text-white">Zweck und Rechtsgrundlage</h3>
                 <p className="mt-1.5">
                   Wir verarbeiten die Daten, um Anrufe entgegenzunehmen und unsere Erreichbarkeit
                   rund um die Uhr sicherzustellen. Support-Anfragen bearbeiten wir nicht über den
@@ -496,7 +404,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   .
                 </p>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">Auftragsverarbeitung</h4>
+                <h3 className="mt-4 text-sm font-semibold text-white">Auftragsverarbeitung</h3>
                 <p className="mt-1.5">
                   Mit der anny GmbH besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.
                   Die Verarbeitung erfolgt grundsätzlich innerhalb der Europäischen Union. Erfordern
@@ -512,9 +420,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   pflegt anny in Anlage 2 des Auftragsverarbeitungsvertrags.
                 </p>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">
+                <h3 className="mt-4 text-sm font-semibold text-white">
                   Kein Training von KI-Modellen
-                </h4>
+                </h3>
                 <p className="mt-1.5">
                   Deine Gespräche und Daten werden nicht zum Training, zur Feinabstimmung oder zur
                   sonstigen Verbesserung von KI-Modellen genutzt, die anderen Kunden oder Dritten
@@ -522,9 +430,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   vertraglich sicher.
                 </p>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">
+                <h3 className="mt-4 text-sm font-semibold text-white">
                   Hinweis zu sensiblen Daten
-                </h4>
+                </h3>
                 <p className="mt-1.5">
                   Bitte nenne am Telefon keine besonders sensiblen Daten (zum Beispiel
                   Gesundheitsdaten), wenn es für dein Anliegen nicht nötig ist. Solltest du es
@@ -532,7 +440,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   Schutzmaßnahmen.
                 </p>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">Speicherfristen</h4>
+                <h3 className="mt-4 text-sm font-semibold text-white">Speicherfristen</h3>
                 <ul className="mt-1.5 list-disc space-y-1.5 pl-5">
                   <li>
                     <strong className="text-white">Anrufaufzeichnungen (Audio):</strong>{' '}
@@ -550,9 +458,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                   </li>
                 </ul>
 
-                <h4 className="mt-4 text-sm font-semibold text-white">
+                <h3 className="mt-4 text-sm font-semibold text-white">
                   Automatisierte Entscheidungen
-                </h4>
+                </h3>
                 <p className="mt-1.5">
                   Der KI-Assistent trifft keine vollautomatisierten Entscheidungen im Sinne von Art.
                   22 DSGVO, die dir gegenüber rechtliche Wirkung entfalten oder dich in ähnlicher
@@ -563,7 +471,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">9. Änderungen</h3>
+                <h2 className="text-base font-semibold text-white">9. Änderungen</h2>
                 <p className="mt-1.5">
                   Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich die App, die
                   Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte
@@ -576,7 +484,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
           {activeDoc === 'agb' && (
             <div className="space-y-5">
               <section>
-                <h3 className="text-base font-semibold text-white">§ 1 Geltungsbereich</h3>
+                <h2 className="text-base font-semibold text-white">§ 1 Geltungsbereich</h2>
                 <p className="mt-1.5">
                   Diese AGB gelten für die Nutzung von StarYak Chat unter staryak.chat. Anbieter ist
                   Alessio Leone, StarYak Studios Entwicklungen, Watzmannstr. 20, 90471 Nürnberg.
@@ -584,7 +492,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 2 Leistungsumfang</h3>
+                <h2 className="text-base font-semibold text-white">§ 2 Leistungsumfang</h2>
                 <p className="mt-1.5">
                   StarYak Chat ist eine kostenlose Chat-Web-App, die im Browser genutzt wird. Es
                   besteht kein Anspruch auf bestimmte Funktionen. Die App wird „wie besehen“
@@ -597,7 +505,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h3>
+                <h2 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h2>
                 <p className="mt-1.5">
                   Für die Nutzung ist ein Konto mit Benutzername und Passwort nötig. Eine
                   E-Mail-Adresse ist nicht erforderlich. Die Angaben müssen zutreffend sein.
@@ -606,7 +514,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 4 Pflichten der Nutzer</h3>
+                <h2 className="text-base font-semibold text-white">§ 4 Pflichten der Nutzer</h2>
                 <p className="mt-1.5">
                   Die App darf nicht für rechtswidrige Inhalte oder Handlungen genutzt werden. Dazu
                   zählen insbesondere Beleidigungen, Bedrohungen, Spam und das Verbreiten von
@@ -615,7 +523,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 5 Haftung</h3>
+                <h2 className="text-base font-semibold text-white">§ 5 Haftung</h2>
                 <p className="mt-1.5">
                   Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von
                   Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leichter
@@ -626,9 +534,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">
+                <h2 className="text-base font-semibold text-white">
                   § 6 Beendigung und Sperrung
-                </h3>
+                </h2>
                 <p className="mt-1.5">
                   Du kannst dein Konto jederzeit löschen oder per E-Mail die Löschung verlangen. Bei
                   Verstößen gegen diese AGB können wir Konten sperren oder löschen.
@@ -636,7 +544,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 7 Änderungen</h3>
+                <h2 className="text-base font-semibold text-white">§ 7 Änderungen</h2>
                 <p className="mt-1.5">
                   Wir können die App und diese AGB anpassen, wenn dafür ein sachlicher Grund
                   besteht. Wesentliche Änderungen kündigen wir in der App oder per E-Mail an.
@@ -644,7 +552,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 8 Schlussbestimmungen</h3>
+                <h2 className="text-base font-semibold text-white">§ 8 Schlussbestimmungen</h2>
                 <p className="mt-1.5">
                   Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Zwingende
                   Verbraucherschutzvorschriften des Landes, in dem du lebst, bleiben unberührt.
@@ -654,7 +562,7 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
 
               <section>
-                <h3 className="text-base font-semibold text-white">§ 9 Verbraucherstreitbeilegung</h3>
+                <h2 className="text-base font-semibold text-white">§ 9 Verbraucherstreitbeilegung</h2>
                 <p className="mt-1.5">
                   Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
                   Verbraucherschlichtungsstelle teilzunehmen.
@@ -662,19 +570,8 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               </section>
             </div>
           )}
-        </div>
-
-        {/* Modal Footer */}
-        <div className="flex justify-end border-t border-white/[0.08] bg-[#10101a] px-6 py-3.5">
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[40px] rounded-full bg-[#7c5cff] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#6c4dff]"
-          >
-            Schließen
-          </button>
-        </div>
+        </article>
       </div>
-    </div>
+    </section>
   );
 }

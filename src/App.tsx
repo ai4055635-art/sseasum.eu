@@ -3,41 +3,119 @@ import { AboutSection } from './components/AboutSection';
 import { DownloadsPage } from './components/DownloadsPage';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
-import { LegalModal, type LegalDocId } from './components/LegalModal';
+import { LegalPage, type LegalDocId } from './components/LegalPage';
 import { Navbar } from './components/Navbar';
 import { PrinciplesSection } from './components/PrinciplesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SupportSection } from './components/SupportSection';
 
-function getHashDoc(): LegalDocId | null {
+type AppPath = '/' | '/downloads' | '/impressum' | '/datenschutz' | '/agb';
+
+const SITE_ORIGIN = 'https://www.sseasum.eu';
+
+const PAGE_META: Record<AppPath, { title: string; description: string }> = {
+  '/': {
+    title: 'StarYak Studios Entwicklungen – Apps, Software & Mehr',
+    description:
+      'StarYak Studios Entwicklungen entwickelt Web- und Mobile-Apps sowie Software – schnell, klar und datenschutzfreundlich. Jetzt StarYak Chat kostenlos im Browser testen.',
+  },
+  '/downloads': {
+    title: 'Downloads – StarYak Chat',
+    description:
+      'StarYak Chat für dein System: iOS-Profil für iPhone und iPad über www.staryak.chat/iosdown sowie kommende Apps für Android, Windows und Linux.',
+  },
+  '/impressum': {
+    title: 'Impressum – StarYak Studios',
+    description:
+      'Impressum und Angaben gemäß § 5 DDG von StarYak Studios Entwicklungen – Apps, Software & Mehr.',
+  },
+  '/datenschutz': {
+    title: 'Datenschutz – StarYak Studios',
+    description:
+      'Datenschutzerklärung von StarYak Studios Entwicklungen und StarYak Chat: verarbeitete Daten, Hosting, Auftragsverarbeiter und deine Rechte nach DSGVO.',
+  },
+  '/agb': {
+    title: 'AGB – StarYak Studios',
+    description:
+      'Allgemeine Geschäftsbedingungen (AGB) für die Nutzung von StarYak Chat.',
+  },
+};
+
+function getLegacyHashPath(): AppPath | null {
   const hash = window.location.hash.replace('#', '');
   if (hash === 'impressum' || hash === 'datenschutz' || hash === 'agb') {
-    return hash;
+    return `/${hash}`;
   }
   return null;
 }
 
-function normalizePath(pathname: string): '/' | '/downloads' {
+function normalizePath(pathname: string): AppPath {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  return cleaned === '/downloads' ? '/downloads' : '/';
+  if (
+    cleaned === '/downloads' ||
+    cleaned === '/impressum' ||
+    cleaned === '/datenschutz' ||
+    cleaned === '/agb'
+  ) {
+    return cleaned;
+  }
+  return '/';
+}
+
+function getLegalDocFromPath(path: AppPath): LegalDocId | null {
+  if (path === '/impressum') return 'impressum';
+  if (path === '/datenschutz') return 'datenschutz';
+  if (path === '/agb') return 'agb';
+  return null;
 }
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<'/' | '/downloads'>(() =>
-    normalizePath(window.location.pathname)
-  );
-  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocId | null>(() => getHashDoc());
+  const [currentPath, setCurrentPath] = useState<AppPath>(() => {
+    const legacy = getLegacyHashPath();
+    return legacy ?? normalizePath(window.location.pathname);
+  });
   const [supportTopic, setSupportTopic] = useState('');
 
   useEffect(() => {
+    const legacy = getLegacyHashPath();
+    if (legacy) {
+      try {
+        window.history.replaceState(null, '', legacy);
+      } catch {
+        // Ignore history API restrictions
+      }
+      setCurrentPath(legacy);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
     const onPopState = () => {
+      const hashLegacy = getLegacyHashPath();
+      if (hashLegacy) {
+        try {
+          window.history.replaceState(null, '', hashLegacy);
+        } catch {
+          // Ignore history API restrictions
+        }
+        setCurrentPath(hashLegacy);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
       setCurrentPath(normalizePath(window.location.pathname));
-      setActiveLegalDoc(getHashDoc());
     };
+
     const onHashChange = () => {
-      const doc = getHashDoc();
-      if (doc) setActiveLegalDoc(doc);
+      const hashLegacy = getLegacyHashPath();
+      if (hashLegacy) {
+        try {
+          window.history.replaceState(null, '', hashLegacy);
+        } catch {
+          // Ignore history API restrictions
+        }
+        setCurrentPath(hashLegacy);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
+
     window.addEventListener('popstate', onPopState);
     window.addEventListener('hashchange', onHashChange);
     return () => {
@@ -46,16 +124,48 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const meta = PAGE_META[currentPath];
+    document.title = meta.title;
+
+    let descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!descriptionMeta) {
+      descriptionMeta = document.createElement('meta');
+      descriptionMeta.name = 'description';
+      document.head.appendChild(descriptionMeta);
+    }
+    descriptionMeta.content = meta.description;
+
+    const canonicalUrl = `${SITE_ORIGIN}${currentPath}`;
+    const canonicalLinks = document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLinks.length === 0) {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = canonicalUrl;
+      document.head.appendChild(link);
+    } else {
+      canonicalLinks[0].href = canonicalUrl;
+      for (let i = 1; i < canonicalLinks.length; i++) {
+        canonicalLinks[i].remove();
+      }
+    }
+  }, [currentPath]);
+
   const navigate = useCallback((href: string) => {
-    if (href === '/downloads') {
-      if (window.location.pathname !== '/downloads') {
+    if (
+      href === '/downloads' ||
+      href === '/impressum' ||
+      href === '/datenschutz' ||
+      href === '/agb'
+    ) {
+      if (window.location.pathname !== href || window.location.hash) {
         try {
-          window.history.pushState(null, '', '/downloads');
+          window.history.pushState(null, '', href);
         } catch {
           // Ignore history API restrictions
         }
       }
-      setCurrentPath('/downloads');
+      setCurrentPath(href);
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -63,9 +173,9 @@ export default function App() {
     if (href.startsWith('#') || href.startsWith('/#')) {
       const hash = href.startsWith('/#') ? href.slice(1) : href;
       const targetId = hash.slice(1);
-      const wasDownloads = normalizePath(window.location.pathname) === '/downloads';
+      const wasSubpage = normalizePath(window.location.pathname) !== '/';
 
-      if (wasDownloads) {
+      if (wasSubpage) {
         try {
           window.history.pushState(null, '', `/${hash}`);
         } catch {
@@ -85,33 +195,18 @@ export default function App() {
       return;
     }
 
-    if (normalizePath(window.location.pathname) !== '/') {
+    const wasSubpage = normalizePath(window.location.pathname) !== '/';
+    if (wasSubpage || window.location.hash) {
       try {
         window.history.pushState(null, '', '/');
       } catch {
         // Ignore history API restrictions
       }
       setCurrentPath('/');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const openLegal = useCallback((doc: LegalDocId) => {
-    setActiveLegalDoc(doc);
-    try {
-      window.history.replaceState(null, '', `${window.location.pathname}#${doc}`);
-    } catch {
-      // Ignore history API restrictions
-    }
-  }, []);
-
-  const closeLegal = useCallback(() => {
-    setActiveLegalDoc(null);
-    try {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    } catch {
-      // Ignore history API restrictions
-    }
   }, []);
 
   const handleRequestTopic = useCallback((topic: string) => {
@@ -122,12 +217,19 @@ export default function App() {
     }
   }, []);
 
+  const activeLegalDoc = getLegalDocFromPath(currentPath);
+
   return (
     <div className="min-h-screen bg-[#08080c] text-[#f4f3fb]">
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
+      <Navbar
+        currentPath={currentPath === '/downloads' ? '/downloads' : '/'}
+        onNavigate={navigate}
+      />
       <main>
         {currentPath === '/downloads' ? (
           <DownloadsPage onNavigateHome={() => navigate('/')} />
+        ) : activeLegalDoc ? (
+          <LegalPage activeDoc={activeLegalDoc} onNavigate={navigate} />
         ) : (
           <>
             <HeroSection onNavigate={navigate} />
@@ -138,12 +240,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer onOpenLegal={openLegal} onNavigate={navigate} />
-      <LegalModal
-        activeDoc={activeLegalDoc}
-        onSelectDoc={openLegal}
-        onClose={closeLegal}
-      />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }

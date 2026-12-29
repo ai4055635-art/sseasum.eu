@@ -1,1 +1,8 @@
-{"rewrites":[{"source":"/downloads","destination":"/index.html"}]}
+{
+  "rewrites": [
+    { "source": "/downloads", "destination": "/index.html" },
+    { "source": "/impressum", "destination": "/index.html" },
+    { "source": "/datenschutz", "destination": "/index.html" },
+    { "source": "/agb", "destination": "/index.html" }
+  ]
+}

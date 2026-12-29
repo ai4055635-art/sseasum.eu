@@ -1,11 +1,8 @@
-import type { LegalDocId } from './LegalModal';
-
 interface FooterProps {
-  onOpenLegal: (doc: LegalDocId) => void;
   onNavigate: (href: string) => void;
 }
 
-export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <>
       {/* Rechtliches Section */}
@@ -25,27 +22,36 @@ export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenLegal('impressum')}
-              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            <a
+              href="/impressum"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/impressum');
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
             >
               Impressum
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('datenschutz')}
-              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            </a>
+            <a
+              href="/datenschutz"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/datenschutz');
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
             >
               Datenschutz
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('agb')}
-              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
+            </a>
+            <a
+              href="/agb"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/agb');
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2 text-sm font-semibold text-[#f4f3fb] transition-colors hover:bg-white/[0.08]"
             >
               AGB
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -63,33 +69,42 @@ export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
           </div>
 
           <nav aria-label="Footer-Navigation" className="flex flex-wrap items-center gap-3 text-sm">
-            <button
-              type="button"
-              onClick={() => onOpenLegal('impressum')}
+            <a
+              href="/impressum"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/impressum');
+              }}
               className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
             >
               Impressum
-            </button>
+            </a>
             <span aria-hidden="true" className="text-[#6f6d87]">
               ·
             </span>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('datenschutz')}
+            <a
+              href="/datenschutz"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/datenschutz');
+              }}
               className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
             >
               Datenschutz
-            </button>
+            </a>
             <span aria-hidden="true" className="text-[#6f6d87]">
               ·
             </span>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('agb')}
+            <a
+              href="/agb"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/agb');
+              }}
               className="text-[#a9a7be] transition-colors hover:text-[#f4f3fb]"
             >
               AGB
-            </button>
+            </a>
             <span aria-hidden="true" className="ml-1 text-[#6f6d87]">
               |
             </span>
