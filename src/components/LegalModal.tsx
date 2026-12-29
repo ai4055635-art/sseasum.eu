@@ -247,8 +247,8 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                 <ul className="mt-2 list-disc space-y-2 pl-5">
                   <li>
                     <strong className="text-white">Anmeldedaten:</strong> Anzeigename,
-                    E-Mail-Adresse und Passwort (das Passwort nur als Hash). Rechtsgrundlage: Art. 6
-                    Abs. 1 lit. b DSGVO.
+                    Benutzername, E-Mail-Adresse (falls angegeben) und Passwort (das Passwort nur
+                    als Hash). Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
                   </li>
                   <li>
                     <strong className="text-white">Chat-Inhalte:</strong> Speicherung zur
@@ -277,10 +277,27 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
                 <ul className="mt-2 list-disc space-y-2.5 pl-5">
                   <li>
                     <strong className="text-white">
-                      Freebuff – Hosting der Website und der Web-App (StarYak Chat):
+                      Vercel Inc. (USA) – Hosting dieser Website:
                     </strong>{' '}
-                    Bereitstellung und Auslieferung dieser Website und der Web-App über den
-                    Hosting-Dienst Freebuff.
+                    Bereitstellung und Auslieferung dieser Website. Dabei wird insbesondere deine
+                    IP-Adresse verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+                    Übermittlung in die USA auf Basis des EU-US Data Privacy Frameworks bzw.
+                    EU-Standardvertragsklauseln. Weitere Informationen:{' '}
+                    <a
+                      href="https://vercel.com/legal/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#c4b5fd] underline underline-offset-2"
+                    >
+                      vercel.com/legal/privacy-policy
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong className="text-white">
+                      Freebuff – Hosting der Web-App (StarYak Chat):
+                    </strong>{' '}
+                    Bereitstellung und Auslieferung der Web-App über den Hosting-Dienst Freebuff.
                   </li>
                   <li>
                     <strong className="text-white">
@@ -582,9 +599,9 @@ export function LegalModal({ activeDoc, onSelectDoc, onClose }: LegalModalProps)
               <section>
                 <h3 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h3>
                 <p className="mt-1.5">
-                  Für die Nutzung ist ein Konto mit Name und E-Mail-Adresse nötig. Die Angaben
-                  müssen zutreffend sein. Zugangsdaten sind geheim zu halten. Jede Person darf nur
-                  ein eigenes Konto nutzen.
+                  Für die Nutzung ist ein Konto mit Benutzername und Passwort nötig. Eine
+                  E-Mail-Adresse ist nicht erforderlich. Die Angaben müssen zutreffend sein.
+                  Zugangsdaten sind geheim zu halten. Jede Person darf nur ein eigenes Konto nutzen.
                 </p>
               </section>
 

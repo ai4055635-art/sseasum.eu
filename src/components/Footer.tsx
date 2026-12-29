@@ -58,7 +58,7 @@ export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
               © 2026 StarYak Studios Entwicklungen
             </p>
             <p className="mt-1 text-xs text-[#8b89a3]">
-              Apps, Software &amp; Mehr · Hosting: Freebuff
+              Apps, Software &amp; Mehr · Hosting: Vercel
             </p>
           </div>
 

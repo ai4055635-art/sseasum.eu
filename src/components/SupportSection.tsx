@@ -190,7 +190,7 @@ export function SupportSection({ selectedTopic }: SupportSectionProps) {
             </p>
 
             {submitted ? (
-              <div className="mt-6 rounded-full border border-[#4be3a0]/30 bg-[#4be3a0]/10 p-5">
+              <div className="mt-6 rounded-2xl border border-[#4be3a0]/30 bg-[#4be3a0]/10 p-5">
                 <p className="text-sm font-semibold text-[#7df0bd]">
                   Anfrage vorbereitet – dein E-Mail-Client wurde geöffnet.
                 </p>
@@ -306,7 +306,7 @@ export function SupportSection({ selectedTopic }: SupportSectionProps) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Worum geht es?"
-                    className="mt-1.5 w-full rounded-full border border-white/[0.12] bg-[#08080c] p-3.5 text-sm text-[#f4f3fb] placeholder:text-[#6f6d87] focus:border-[#7c5cff] focus:outline-none"
+                    className="mt-1.5 w-full rounded-2xl border border-white/[0.12] bg-[#08080c] p-3.5 text-sm text-[#f4f3fb] placeholder:text-[#6f6d87] focus:border-[#7c5cff] focus:outline-none"
                   />
                 </div>
 

@@ -215,7 +215,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             <p className="mb-2 text-xs font-medium text-[#8b89a3]">
               Beispiel-Vorschau – kein echter Chat
             </p>
-            <div className="flex flex-1 flex-col overflow-hidden rounded-full border border-white/[0.12] bg-[#0e0e16]">
+            <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0e0e16]">
               {/* Window Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#13131d] px-4 py-3">
                 <div className="flex items-center gap-2.5">

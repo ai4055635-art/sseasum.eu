@@ -30,7 +30,7 @@ export function AboutSection() {
               <dl className="mt-7 grid grid-cols-3 gap-4 border-y border-white/[0.08] py-5">
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Hosting</dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Freebuff</dd>
+                  <dd className="mt-1 text-sm font-semibold text-[#f4f3fb]">Vercel</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-[#8b89a3]">Echtzeit &amp; Auth</dt>
@@ -84,7 +84,7 @@ export function AboutSection() {
 
           {/* Studio Visual Asset */}
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-full border border-white/[0.1] bg-[#101018]">
+            <div className="relative h-full min-h-[320px] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#101018]">
               {!imgError ? (
                 <img
                   src={studioWorkspaceImg}
@@ -114,7 +114,7 @@ export function AboutSection() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="font-mono text-xs text-[#c4b5fd]">
-                  Freebuff · Supabase · Datenschutz zuerst
+                  Vercel · Supabase · Datenschutz zuerst
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#f4f3fb]">
                   Entwickelt für Geschwindigkeit, Klarheit und echte Alltagstauglichkeit.

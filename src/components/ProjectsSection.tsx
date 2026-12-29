@@ -93,7 +93,7 @@ export function ProjectsSection({ onRequestTopic, onNavigate }: ProjectsSectionP
                 </p>
 
                 <p className="mt-4 text-xs font-medium text-[#8b89a3]">
-                  Echtzeit · Im Browser · Android · Windows · Linux (bald) · iOS (bald) · Kostenlos · Ohne Werbung
+                  Echtzeit · Im Browser · iOS · Android (bald) · Windows (bald) · Linux (bald) · Kostenlos · Ohne Werbung
                 </p>
               </div>
 
@@ -120,7 +120,7 @@ export function ProjectsSection({ onRequestTopic, onNavigate }: ProjectsSectionP
                     <div>
                       <p className="text-sm font-semibold text-[#f4f3fb]">Schneller Start</p>
                       <p className="mt-1 text-xs leading-relaxed text-[#a9a7be]">
-                        Konto mit Name und E-Mail-Adresse, danach geht es sofort los.
+                        Konto mit Benutzername und Passwort, danach geht es sofort los.
                       </p>
                     </div>
                   </li>
@@ -158,12 +158,9 @@ export function ProjectsSection({ onRequestTopic, onNavigate }: ProjectsSectionP
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-[#f4f3fb] transition-colors duration-150 hover:bg-white/[0.08]"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
-                      <span>Downloads (Android, Windows, Linux &amp; iOS bald)</span>
+                      <span>Downloads</span>
                     </a>
                   </div>
-                  <p className="max-w-2xl text-xs leading-relaxed text-[#8b89a3]">
-                    Falls Windows warnt: Weitere Informationen → Trotzdem ausführen. Auf Android muss die Installation aus unbekannten Quellen erlaubt werden.
-                  </p>
                 </div>
               </div>
             </article>
