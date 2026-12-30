@@ -283,6 +283,9 @@ export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
                     Discord-Kanal, werden die Nachrichten dieser Gruppe und die Anzeigenamen an Discord
                     übertragen und Nachrichten aus dem Kanal bei uns gespeichert. Ohne diese Verbindung
                     gehen keine Daten an Discord.
+                    Registrierst du dich über den Einladungslink einer Person, speichern wir, wer dich
+                    eingeladen hat. Diese Person sieht deinen Anzeigenamen und ob du schon eine Nachricht
+                    geschrieben hast, aber keine Inhalte.
                     Die Android-App und die Windows-App von StarYak Chat nutzen dieselben Dienste und Daten wie die Web-App (Supabase, Freebuff). Es werden keine zusätzlichen Tracking- oder Analyse-Dienste eingebunden.
                   </li>
                   <li>
