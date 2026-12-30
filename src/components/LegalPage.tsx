@@ -504,8 +504,8 @@ export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
               <section>
                 <h2 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h2>
                 <p className="mt-1.5">
-                  Für die Nutzung ist ein Konto mit Benutzername und Passwort nötig. Eine
-                  E-Mail-Adresse ist nicht erforderlich. Die Angaben müssen zutreffend sein.
+                  Für ein neues Konto sind eine E-Mail-Adresse, ein Benutzername und ein Passwort
+                  nötig. Die Angaben müssen zutreffend sein.
                   Zugangsdaten sind geheim zu halten. Jede Person darf nur ein eigenes Konto nutzen.
                 </p>
               </section>
