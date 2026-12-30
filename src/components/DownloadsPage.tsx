@@ -29,11 +29,12 @@ const DOWNLOAD_ITEMS: DownloadItem[] = [
     id: 'android',
     name: 'Android',
     platform: 'APK · Mobile App',
-    status: 'soon',
-    statusLabel: 'Kommt bald',
-    description:
-      'Eine eigene Android-App ist in Vorbereitung. Bis dahin kannst du StarYak Chat jederzeit im Browser nutzen.',
-    ctaLabel: 'Kommt bald',
+    status: 'available',
+    statusLabel: 'Verfügbar',
+    description: 'StarYak Chat als Android-App (APK) zum direkten Herunterladen, etwa 3 MB.',
+    note: 'Datei öffnen und „Installation aus dieser Quelle“ erlauben.',
+    ctaLabel: 'APK herunterladen',
+    href: 'https://www.staryak.chat/StarYakChat.apk',
   },
   {
     id: 'windows',

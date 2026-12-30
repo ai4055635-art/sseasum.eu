@@ -93,7 +93,7 @@ export function ProjectsSection({ onRequestTopic, onNavigate }: ProjectsSectionP
                 </p>
 
                 <p className="mt-4 text-xs font-medium text-[#8b89a3]">
-                  Echtzeit · Im Browser · iOS · Android (bald) · Windows (bald) · Linux (bald) · Kostenlos · Ohne Werbung
+                  Echtzeit · Im Browser · iOS · Android · Windows (bald) · Linux (bald) · Kostenlos · Ohne Werbung
                 </p>
               </div>
 

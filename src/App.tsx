@@ -22,7 +22,7 @@ const PAGE_META: Record<AppPath, { title: string; description: string }> = {
   '/downloads': {
     title: 'Downloads – StarYak Chat',
     description:
-      'StarYak Chat für dein System: iOS-Profil für iPhone und iPad über www.staryak.chat/iosdown sowie kommende Apps für Android, Windows und Linux.',
+      'StarYak Chat für dein System: iOS-Profil für iPhone und iPad über www.staryak.chat/iosdown, Android-App als APK sowie kommende Apps für Windows und Linux.',
   },
   '/impressum': {
     title: 'Impressum – StarYak Studios',

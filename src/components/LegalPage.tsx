@@ -277,16 +277,12 @@ export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
                   </li>
                   <li>
                     <strong className="text-white">
-                      Median (median.co, vormals GoNative.io; USA) – Erstellung der Android-App
-                      (APK):
+                      Android-App (APK) und Discord-Verbindung von StarYak Chat:
                     </strong>{' '}
-                    Die Android-App von StarYak Chat wird mit dem Dienst Median erstellt. Die App
-                    zeigt die Web-App unter staryak.chat in einer nativen App-Hülle an; deine Daten
-                    werden dabei wie in dieser Datenschutzerklärung beschrieben über die hier
-                    genannten Dienste verarbeitet. Median dient uns als Entwicklungswerkzeug zur
-                    Erstellung der App-Datei. Solange keine zusätzlichen Median-Dienste (zum
-                    Beispiel Push-Benachrichtigungen oder Analyse-Funktionen) aktiviert sind, werden
-                    dabei keine Nutzerdaten an Median übermittelt. Weitere Informationen: median.co.
+                    Die Android-App erstellen wir selbst. Verbindet eine Gruppe ihren Chat mit einem
+                    Discord-Kanal, werden die Nachrichten dieser Gruppe und die Anzeigenamen an Discord
+                    übertragen und Nachrichten aus dem Kanal bei uns gespeichert. Ohne diese Verbindung
+                    gehen keine Daten an Discord.
                     Die Android-App und die Windows-App von StarYak Chat nutzen dieselben Dienste und Daten wie die Web-App (Supabase, Freebuff). Es werden keine zusätzlichen Tracking- oder Analyse-Dienste eingebunden.
                   </li>
                   <li>
