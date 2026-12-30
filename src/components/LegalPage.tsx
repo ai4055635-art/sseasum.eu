@@ -498,8 +498,6 @@ export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
                   bereitgestellt. Eine Verfügbarkeit von 100 % wird nicht zugesichert. Der 24/7
                   Kundenservice am Telefon wird von einem KI-Assistenten betreut: Seine Auskünfte
                   können unrichtig oder unvollständig sein und sind keine verbindlichen Zusagen.
-                  Optional steht ein Gaming-Modus mit Servern, Kanälen und Sprachräumen zur
-                  Verfügung, der jederzeit abgeschaltet werden kann.
                 </p>
               </section>
 
