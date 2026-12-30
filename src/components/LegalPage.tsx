@@ -505,7 +505,9 @@ export function LegalPage({ activeDoc, onNavigate }: LegalPageProps) {
                 <h2 className="text-base font-semibold text-white">§ 3 Registrierung und Konto</h2>
                 <p className="mt-1.5">
                   Für ein neues Konto sind eine E-Mail-Adresse, ein Benutzername und ein Passwort
-                  nötig. Die Angaben müssen zutreffend sein.
+                  nötig. Die Angaben müssen zutreffend sein. Bei älteren Konten ohne
+                  E-Mail-Adresse muss sie innerhalb von sieben Tagen nach dem Hinweis in der App
+                  nachgetragen werden, sonst wird das Konto gelöscht.
                   Zugangsdaten sind geheim zu halten. Jede Person darf nur ein eigenes Konto nutzen.
                 </p>
               </section>
